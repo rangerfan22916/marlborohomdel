@@ -85,7 +85,8 @@ async function loadTeamStats() {
     throw new Error("players.json must contain a players array.");
   }
 
-  const playersWithScoring = data.players.filter((player) => player.stats?.scoring);
+  const skaters = data.players.filter((player) => player.position === "F" || player.position === "D");
+  const playersWithScoring = skaters.filter((player) => player.stats?.scoring);
   const leaderCategories = [
     {
       label: "Points leader",
@@ -139,17 +140,24 @@ async function loadTeamStats() {
     }
   });
 
-  playersWithScoring
+  skaters
     .slice()
-    .sort((a, b) => Number(b.stats.scoring.points) - Number(a.stats.scoring.points))
+    .sort((a, b) => {
+      const aPoints = Number(a.stats?.scoring?.points);
+      const bPoints = Number(b.stats?.scoring?.points);
+      const pointDifference = (Number.isFinite(bPoints) ? bPoints : 0) - (Number.isFinite(aPoints) ? aPoints : 0);
+      if (pointDifference !== 0) return pointDifference;
+      return (a.number ?? Number.MAX_SAFE_INTEGER) - (b.number ?? Number.MAX_SAFE_INTEGER);
+    })
     .forEach((player) => {
       const row = document.createElement("tr");
       addPlayerLink(row, player);
       addCell(row, player.position || "—");
-      addCell(row, player.stats.scoring.goals);
-      addCell(row, player.stats.scoring.assists);
-      addCell(row, player.stats.scoring.points);
-      addCell(row, player.stats.scoring.gameWinningGoals);
+      const stats = player.stats?.scoring;
+      addCell(row, stats?.goals);
+      addCell(row, stats?.assists);
+      addCell(row, stats?.points);
+      addCell(row, stats?.gameWinningGoals);
       scoringRows.append(row);
     });
 

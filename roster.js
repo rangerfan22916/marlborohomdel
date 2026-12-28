@@ -39,7 +39,7 @@ function makePlayerCard(player) {
   crest.src = "logo.png";
   crest.alt = "";
   art.append(crest);
-  const number = Number.isInteger(player.number) ? String(player.number).padStart(2, "0") : "—";
+  const number = Number.isInteger(player.number) ? String(player.number) : "—";
   art.append(createTextElement("span", "player-number", number));
 
   if (player.captain) {

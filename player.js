@@ -58,7 +58,7 @@ async function loadPlayerProfile() {
   document.title = `${player.name} | Marlboro // Holmdel Ice Hockey`;
   document.querySelector("#profile-name").textContent = player.name;
   document.querySelector("#profile-number").textContent =
-    Number.isInteger(player.number) ? String(player.number).padStart(2, "0") : "—";
+    Number.isInteger(player.number) ? String(player.number) : "—";
   document.querySelector("#profile-meta").textContent = [
     player.classYear || "Class not listed",
     positionLabels[player.position] || "Position not listed",

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101f52">
+    <meta name="description" content="Marlboro-Holmdel Mustangs game results and box score.">
+    <title>Game stats | Marlboro // Holmdel Ice Hockey</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links nav-left">
+          <a href="index.html">Home</a>
+          <a href="roster.html">Roster</a>
+          <a href="schedule.html" aria-current="page">Schedule</a>
+        </div>
+        <a class="brand" href="index.html" aria-label="Marlboro-Holmdel home"><img src="logo.png" alt="Marlboro-Holmdel Ice Hockey"></a>
+        <div class="nav-links nav-right">
+          <a href="stats.html">Stats</a>
+          <a href="honors.html">Honors</a>
+          <a href="contacts.html">Contacts</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-width game-page">
+      <p class="back-link"><a href="schedule.html#results">← Back to schedule</a></p>
+      <p id="game-message" class="data-message" role="status" aria-live="polite">Loading game stats…</p>
+      <article id="game-details" hidden>
+        <header class="game-heading">
+          <p class="eyebrow" id="game-date"></p>
+          <h1 id="game-title"></h1>
+          <p id="game-location"></p>
+          <div class="game-scoreboard" aria-label="Final score">
+            <div class="game-team-side">
+              <span class="game-team-label">Marlboro-Holmdel</span>
+              <strong id="team-score"></strong>
+            </div>
+            <span class="game-score-divider" aria-hidden="true">–</span>
+            <div class="game-team-side">
+              <span class="game-team-label" id="opponent-label"></span>
+              <strong id="opponent-score"></strong>
+            </div>
+          </div>
+          <p id="game-result" class="game-result"></p>
+        </header>
+
+        <div class="team-stat-grid" id="game-summary"></div>
+
+        <section class="stats-section" aria-labelledby="period-score-title">
+          <h2 id="period-score-title">Score by period</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Period</th><th scope="col">Marlboro-Holmdel</th><th scope="col">Opponent</th></tr>
+              </thead>
+              <tbody id="period-score-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="stats-section" aria-labelledby="game-scoring-title">
+          <h2 id="game-scoring-title">Mustangs scoring</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Player</th><th scope="col">Goals</th><th scope="col">Assists</th><th scope="col">Points</th></tr>
+              </thead>
+              <tbody id="game-scoring-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="stats-section" aria-labelledby="game-goaltending-title">
+          <h2 id="game-goaltending-title">Goaltending</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Player</th><th scope="col">Shots against</th><th scope="col">Saves</th><th scope="col">Goals against</th><th scope="col">Save %</th></tr>
+              </thead>
+              <tbody id="game-goaltending-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="source-note">Box-score statistics: NJ.com.</p>
+      </article>
+      <div id="game-error" class="profile-error" role="alert" hidden>
+        <h1>Game not found</h1>
+        <p>Choose a completed game from the schedule to view its stats.</p>
+        <a class="button" href="schedule.html#results">Back to schedule</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="index.html"><img src="logo.png" alt=""><span>Marlboro // Holmdel Ice Hockey</span></a>
+      <span class="footer-season">2026–27 · Home of the Mustangs</span>
+    </footer>
+    <script src="game.js"></script>
+  </body>
+</html>

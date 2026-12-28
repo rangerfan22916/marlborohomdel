@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101f52">
+    <meta name="description" content="Marlboro-Holmdel Mustangs 2026–27 player and team statistics.">
+    <title>Stats | Marlboro // Holmdel Ice Hockey</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links nav-left">
+          <a href="index.html">Home</a>
+          <a href="roster.html">Roster</a>
+          <a href="schedule.html">Schedule</a>
+        </div>
+        <a class="brand" href="index.html" aria-label="Marlboro-Holmdel home"><img src="logo.png" alt="Marlboro-Holmdel Ice Hockey"></a>
+        <div class="nav-links nav-right">
+          <a href="stats.html" aria-current="page">Stats</a>
+          <a href="honors.html">Honors</a>
+          <a href="contacts.html">Contacts</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-width stats-page">
+      <header class="page-heading">
+        <p class="eyebrow">2026–27 · Marlboro-Holmdel</p>
+        <h1>Team stats</h1>
+      </header>
+      <p id="stats-message" class="data-message" role="status" aria-live="polite">Loading stats…</p>
+      <div id="stats-content" hidden>
+        <div class="team-stat-grid" id="team-stat-grid"></div>
+        <section class="stats-section team-leaders-section" aria-labelledby="team-leaders-title">
+          <h2 id="team-leaders-title">Team Leaders</h2>
+          <div class="team-leader-grid" id="team-leader-grid"></div>
+        </section>
+        <section class="stats-section" aria-labelledby="scoring-title">
+          <h2 id="scoring-title">Scoring</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Player</th><th scope="col">Pos.</th><th scope="col">G</th><th scope="col">A</th><th scope="col">P</th><th scope="col">GWG</th></tr></thead>
+              <tbody id="scoring-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="stats-section" aria-labelledby="goaltending-title">
+          <h2 id="goaltending-title">Goaltending</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Player</th><th scope="col">SA</th><th scope="col">Saves</th><th scope="col">GA</th><th scope="col">SV%</th><th scope="col">SO</th><th scope="col">GP</th></tr></thead>
+              <tbody id="goaltending-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="source-note">Statistics are loaded from <a href="players.json">players.json</a>. Source: <a href="https://highschoolsports.nj.com/school/marlboro-marlboro/boysicehockey/season/2026-2027/stats" target="_blank" rel="noopener noreferrer">NJ.com</a>.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="index.html"><img src="logo.png" alt=""><span>Marlboro // Holmdel Ice Hockey</span></a>
+      <span class="footer-season">2026–27 · Home of the Mustangs</span>
+    </footer>
+    <script src="stats.js"></script>
+  </body>
+</html>

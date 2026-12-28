@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101f52">
+    <meta name="description" content="Meet the 2026–27 Marlboro-Holmdel Mustangs ice hockey roster.">
+    <title>Roster | Marlboro // Holmdel Ice Hockey</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links nav-left">
+          <a href="index.html">Home</a>
+          <a href="roster.html" aria-current="page">Roster</a>
+          <a href="schedule.html">Schedule</a>
+        </div>
+        <a class="brand" href="index.html" aria-label="Marlboro-Holmdel home"><img src="logo.png" alt="Marlboro-Holmdel Ice Hockey"></a>
+        <div class="nav-links nav-right">
+          <a href="stats.html">Stats</a>
+          <a href="honors.html">Honors</a>
+          <a href="contacts.html">Contacts</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-width roster-page">
+      <header class="page-heading">
+        <p class="eyebrow">2026–27 · Marlboro-Holmdel</p>
+        <h1>Meet the Mustangs</h1>
+      </header>
+
+      <div class="roster-toolbar">
+        <div class="roster-filters" role="group" aria-label="Filter roster by position">
+          <button class="roster-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="roster-filter" type="button" data-filter="forward" aria-pressed="false">Forward</button>
+          <button class="roster-filter" type="button" data-filter="defense" aria-pressed="false">Defense</button>
+          <button class="roster-filter" type="button" data-filter="goalie" aria-pressed="false">Goalie</button>
+        </div>
+        <p class="roster-count" id="roster-count" aria-live="polite"></p>
+      </div>
+
+      <p class="data-message" id="roster-message" role="status" aria-live="polite">Loading roster…</p>
+      <div class="player-grid" id="player-grid"></div>
+      <section class="roster-coaches" id="coaches" aria-labelledby="roster-coaches-title">
+        <p class="eyebrow">Behind the bench</p>
+        <h2 id="roster-coaches-title">Coaching staff</h2>
+        <div class="coach-grid">
+          <article class="coach-card">
+            <img class="coach-photo" src="photos/photos/dapps.jpg" alt="Eric D’Appolonia at the rink" loading="lazy">
+            <div class="coach-card-copy">
+              <p class="coach-role">Head coach</p>
+              <h3>Eric D’Appolonia</h3>
+            </div>
+          </article>
+          <article class="coach-card">
+            <img class="coach-photo" src="photos/photos/butterman.jpg" alt="Eddie Butterman at the rink" loading="lazy">
+            <div class="coach-card-copy">
+              <p class="coach-role">Assistant coach</p>
+              <h3>Eddie Butterman</h3>
+            </div>
+          </article>
+          <article class="coach-card">
+            <div class="coach-photo coach-photo-placeholder">
+              <img class="coach-placeholder-logo" src="logo.png" alt="Marlboro-Holmdel Ice Hockey logo">
+            </div>
+            <div class="coach-card-copy">
+              <p class="coach-role">Assistant coach</p>
+              <h3>Allen Zak</h3>
+            </div>
+          </article>
+        </div>
+        <a class="text-link" href="contacts.html">Program contacts <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="index.html"><img src="logo.png" alt=""><span>Marlboro // Holmdel Ice Hockey</span></a>
+      <span class="footer-season">2026–27 · Home of the Mustangs</span>
+    </footer>
+    <script src="roster.js"></script>
+  </body>
+</html>

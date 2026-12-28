@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101f52">
+    <meta name="description" content="Marlboro-Holmdel Mustangs player bio and 2026–27 season statistics.">
+    <title>Player profile | Marlboro // Holmdel Ice Hockey</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links nav-left">
+          <a href="index.html">Home</a>
+          <a href="roster.html" aria-current="page">Roster</a>
+          <a href="schedule.html">Schedule</a>
+        </div>
+        <a class="brand" href="index.html" aria-label="Marlboro-Holmdel home"><img src="logo.png" alt="Marlboro-Holmdel Ice Hockey"></a>
+        <div class="nav-links nav-right">
+          <a href="stats.html">Stats</a>
+          <a href="honors.html">Honors</a>
+          <a href="contacts.html">Contacts</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-width player-page">
+      <p class="back-link"><a id="profile-back-link" href="roster.html">← Back to roster</a></p>
+      <p id="profile-message" class="data-message" role="status" aria-live="polite">Loading player profile…</p>
+      <article id="player-profile" hidden>
+        <div class="profile-hero">
+          <div class="profile-art" id="profile-art">
+            <img class="profile-photo" id="profile-photo" alt="" hidden>
+            <img class="profile-crest" src="logo.png" alt="">
+            <span class="profile-number" id="profile-number"></span>
+            <span class="captain-badge" id="profile-captain" hidden></span>
+          </div>
+          <div class="profile-intro">
+            <p class="eyebrow">2026–27 · Marlboro-Holmdel</p>
+            <h1 id="profile-name"></h1>
+            <p class="profile-meta" id="profile-meta"></p>
+            <p class="profile-bio" id="profile-bio"></p>
+            <a class="text-link" id="profile-source" target="_blank" rel="noopener noreferrer">View official stats <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <section class="profile-stat-section" aria-labelledby="profile-stats-title">
+          <p class="eyebrow">2026–27 season</p>
+          <h2 id="profile-stats-title">Player stats</h2>
+          <div id="profile-stats"></div>
+          <p id="profile-no-stats" class="source-note" hidden>No individual stats are listed for this player yet.</p>
+        </section>
+      </article>
+      <div id="profile-error" class="profile-error" role="alert" hidden>
+        <h1>Player not found</h1>
+        <p>Choose a player from the roster to view a profile.</p>
+        <a class="button" href="roster.html">Back to roster</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="index.html"><img src="logo.png" alt=""><span>Marlboro // Holmdel Ice Hockey</span></a>
+      <span class="footer-season">2026–27 · Home of the Mustangs</span>
+    </footer>
+    <script src="player.js"></script>
+  </body>
+</html>

@@ -1,0 +1,475 @@
+{
+  "season": "2026–27",
+  "source": "https://highschoolsports.nj.com/school/marlboro-marlboro/boysicehockey/season/2026-2027",
+  "players": [
+    {
+      "id": "nick-silacci",
+      "name": "Nick Silacci",
+      "number": 1,
+      "position": "G",
+      "classYear": "Senior",
+      "captain": "A",
+      "bio": "",
+      "photo": "photos/photos/silacci.jpg",
+      "stats": {
+        "scoring": null,
+        "goaltending": {
+          "shotsAgainst": "323",
+          "saves": "300",
+          "goalsAgainst": "23",
+          "savePercentage": ".929",
+          "shutouts": "2",
+          "gamesPlayed": "10"
+        }
+      }
+    },
+    {
+      "id": "ethan-furman",
+      "name": "Ethan Furman",
+      "number": 33,
+      "position": "G",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/furman.jpg",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "mason-tirado",
+      "name": "Mason Tirado",
+      "number": 3,
+      "position": "F",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/mtirado.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "—",
+          "assists": "1",
+          "points": "1",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "asher-rhine",
+      "name": "Asher Rhine",
+      "number": 5,
+      "position": "F",
+      "classYear": "Senior",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/rhine.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "—",
+          "assists": "1",
+          "points": "1",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "chris-drew-1",
+      "name": "Chris Drew",
+      "number": 10,
+      "position": "F",
+      "classYear": "Senior",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/drew.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "7",
+          "assists": "4",
+          "points": "11",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "5",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "maks-revzin",
+      "name": "Maks Revzin",
+      "number": 11,
+      "position": "F",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/mrevzin.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "2",
+          "assists": "3",
+          "points": "5",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "1",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "spencer-steinnlight",
+      "name": "Spencer Steinlight",
+      "number": 12,
+      "position": "D",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/steinlight.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "2",
+          "assists": "4",
+          "points": "6",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "1",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "sasha-saks",
+      "name": "Sasha Saks",
+      "number": 13,
+      "position": "F",
+      "classYear": "Senior",
+      "captain": "C",
+      "bio": "",
+      "photo": "photos/photos/saks.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "11",
+          "assists": "16",
+          "points": "27",
+          "gameWinningGoals": "2",
+          "evenStrengthGoals": "8",
+          "powerPlayGoals": "2",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "1"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "philip-revzin",
+      "name": "Philip Revzin",
+      "number": 14,
+      "position": "F",
+      "classYear": "Senior",
+      "captain": "A",
+      "bio": "",
+      "photo": "photos/photos/prevzin.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "13",
+          "assists": "19",
+          "points": "32",
+          "gameWinningGoals": "2",
+          "evenStrengthGoals": "7",
+          "powerPlayGoals": "2",
+          "shortHandedGoals": "2",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "aiden-cash",
+      "name": "Aiden Cash",
+      "number": 15,
+      "position": "F",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/cash.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "1",
+          "assists": "10",
+          "points": "11",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "1",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "tj-wesch",
+      "name": "T.J. Wesch",
+      "number": 18,
+      "position": "D",
+      "classYear": "Senior",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/wesch.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "—",
+          "assists": "5",
+          "points": "5",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "vinny-tirado",
+      "name": "Vinny Tirado",
+      "number": 20,
+      "position": "F",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/vtirado.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "1",
+          "assists": "1",
+          "points": "2",
+          "gameWinningGoals": "1",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "michael-berardino",
+      "name": "Michael Berardino",
+      "number": 21,
+      "position": "F",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/berardo.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "15",
+          "assists": "9",
+          "points": "24",
+          "gameWinningGoals": "1",
+          "evenStrengthGoals": "10",
+          "powerPlayGoals": "1",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "tyler-scarpino",
+      "name": "Tyler Scarpino",
+      "number": 22,
+      "position": "D",
+      "classYear": "Senior",
+      "captain": "A",
+      "bio": "",
+      "photo": "photos/photos/scarpino.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "8",
+          "assists": "5",
+          "points": "13",
+          "gameWinningGoals": "2",
+          "evenStrengthGoals": "3",
+          "powerPlayGoals": "2",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "nicholas-salemi-1",
+      "name": "Nicholas Salemi",
+      "number": 23,
+      "position": "D",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "",
+      "stats": {
+        "scoring": {
+          "goals": "1",
+          "assists": "1",
+          "points": "2",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "harrison-tepper",
+      "name": "Harrison Tepper",
+      "number": 24,
+      "position": "F",
+      "classYear": "Junior",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/tepper.jpg",
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "adam-polakov",
+      "name": "Adam Polokov",
+      "number": 29,
+      "position": "G",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/polokav.jpg",
+      "stats": {
+        "scoring": null,
+        "goaltending": {
+          "shotsAgainst": "30",
+          "saves": "28",
+          "goalsAgainst": "2",
+          "savePercentage": ".933",
+          "shutouts": "—",
+          "gamesPlayed": "1"
+        }
+      }
+    },
+    {
+      "id": "vincent-marchand",
+      "name": "Vincent Marchand",
+      "number": 44,
+      "position": "D",
+      "classYear": "Senior",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/marchand.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "—",
+          "assists": "2",
+          "points": "2",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "brandon-krebs",
+      "name": "Brandon Krebs",
+      "number": 88,
+      "position": "D",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/krebs.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "—",
+          "assists": "1",
+          "points": "1",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "sean-maryams",
+      "name": "Sean Maryams",
+      "number": 88,
+      "position": "D",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/maryams.jpg",
+      "stats": {
+        "scoring": {
+          "goals": "—",
+          "assists": "1",
+          "points": "1",
+          "gameWinningGoals": "—",
+          "evenStrengthGoals": "—",
+          "powerPlayGoals": "—",
+          "shortHandedGoals": "—",
+          "overtimeGoals": "—"
+        },
+        "goaltending": null
+      }
+    },
+    {
+      "id": "aiden-rukin",
+      "name": "Aiden Rukin",
+      "number": 77,
+      "position": "F",
+      "classYear": "Senior",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/rukin.jpg",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "jacob-schulman",
+      "name": "Jacob Schulman",
+      "number": 91,
+      "position": "F",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/schulman.jpg",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    }
+  ]
+}

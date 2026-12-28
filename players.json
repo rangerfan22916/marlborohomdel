@@ -138,7 +138,7 @@
       "classYear": "Freshman",
       "captain": "",
       "bio": "",
-      "photo": "photos/photos/steinlight.jpg",
+      "photo": "photos/photos/steinlart.jpg",
       "stats": {
         "scoring": {
           "goals": "2",
@@ -322,7 +322,7 @@
       "classYear": "Sophomore",
       "captain": "",
       "bio": "",
-      "photo": "",
+      "photo": "photos/photos/salemi.png",
       "stats": {
         "scoring": {
           "goals": "1",
@@ -341,7 +341,7 @@
       "id": "harrison-tepper",
       "name": "Harrison Tepper",
       "number": 24,
-      "position": "F",
+      "position": "D",
       "classYear": "Junior",
       "captain": "",
       "bio": "",
@@ -353,7 +353,7 @@
     },
     {
       "id": "adam-polakov",
-      "name": "Adam Polokov",
+      "name": "Adam Polakov",
       "number": 29,
       "position": "G",
       "classYear": "Sophomore",
@@ -398,7 +398,7 @@
     {
       "id": "brandon-krebs",
       "name": "Brandon Krebs",
-      "number": 88,
+      "number": 8,
       "position": "D",
       "classYear": "Sophomore",
       "captain": "",
@@ -423,7 +423,7 @@
       "name": "Sean Maryams",
       "number": 88,
       "position": "D",
-      "classYear": "Freshman",
+      "classYear": "Sophomore",
       "captain": "",
       "bio": "",
       "photo": "photos/photos/maryams.jpg",
@@ -465,6 +465,96 @@
       "captain": "",
       "bio": "",
       "photo": "photos/photos/schulman.jpg",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "ryan-bavosa",
+      "name": "Ryan Bavosa",
+      "number": 2,
+      "position": "F",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/barvosa.jpg",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "evan-stolzenberger",
+      "name": "Evan Stolzenberger",
+      "number": 7,
+      "position": "F",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/stolzenberger.jpg",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "evan-hofsdal",
+      "name": "Evan Hofsdal",
+      "number": 19,
+      "position": "F",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/hofsdal.jpg",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "elan-gurevich",
+      "name": "Elan Gurevich",
+      "number": 30,
+      "position": "G",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/gurevich.jpg",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "kirill-gerashenko",
+      "name": "Kirill Gerashenko",
+      "number": 71,
+      "position": "F",
+      "classYear": "Sophomore",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/gereshanko.png",
+      "source": null,
+      "stats": {
+        "scoring": null,
+        "goaltending": null
+      }
+    },
+    {
+      "id": "andrew-rivera",
+      "name": "Andrew Rivera",
+      "number": 93,
+      "position": "D",
+      "classYear": "Freshman",
+      "captain": "",
+      "bio": "",
+      "photo": "photos/photos/rivera.jpg",
       "source": null,
       "stats": {
         "scoring": null,

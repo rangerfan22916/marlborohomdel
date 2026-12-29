@@ -3,6 +3,7 @@ const statsContent = document.querySelector("#stats-content");
 const scoringRows = document.querySelector("#scoring-rows");
 const goaltendingRows = document.querySelector("#goaltending-rows");
 const teamLeaderGrid = document.querySelector("#team-leader-grid");
+const statsLastUpdated = document.querySelector("#stats-last-updated");
 
 function addCell(row, text) {
   const cell = document.createElement("td");
@@ -67,6 +68,25 @@ function findLeader(players, getValue) {
     .sort((first, second) => second.value - first.value)[0];
 }
 
+async function loadStatsLastUpdated() {
+  const response = await fetch("stats-meta.json", { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Could not load stats-meta.json (${response.status}).`);
+  }
+  const metadata = await response.json();
+  if (typeof metadata.lastUpdated !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(metadata.lastUpdated)) {
+    throw new Error("stats-meta.json must contain a valid lastUpdated date.");
+  }
+  const [year, month, day] = metadata.lastUpdated.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    throw new Error("stats-meta.json contains an invalid lastUpdated date.");
+  }
+  statsLastUpdated.textContent = `Stats last updated ${new Intl.DateTimeFormat(undefined, {
+    dateStyle: "long"
+  }).format(date)}.`;
+}
+
 function numericTotal(players, statKey) {
   return players.reduce((sum, player) => {
     const value = Number(player.stats?.scoring?.[statKey]);
@@ -74,8 +94,13 @@ function numericTotal(players, statKey) {
   }, 0);
 }
 
+loadStatsLastUpdated().catch((error) => {
+  console.error(error);
+  statsLastUpdated.textContent = "Stats update date unavailable.";
+});
+
 async function loadTeamStats() {
-  const response = await fetch("players.json");
+  const response = await fetch("players.json", { cache: "no-store" });
   if (!response.ok) {
     throw new Error(`Could not load players.json (${response.status}).`);
   }

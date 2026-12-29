@@ -81,6 +81,67 @@ class UpdateStatsTests(unittest.TestCase):
 
         self.assertIn('"periods": [["1st", 2, 2], ["2nd", 0, 2]]', formatted)
 
+    def test_parse_career_records_matches_current_players(self):
+        source = """
+        <table>
+          <tr><th>#</th><th>Player</th><th>Seasons</th><th>Points</th></tr>
+          <tr>
+            <td>1</td>
+            <td><a href="/career/marlboro/new-player/">N. PlayerNew Player</a></td>
+            <td>2024-25–2026-27 (3)</td><td>101</td>
+          </tr>
+        </table>
+        """
+        roster = {"newplayer": {"id": "new-player", "name": "New Player"}}
+
+        records = update_stats.parse_career_records(source, "POINTS", roster)
+
+        self.assertEqual(records["new-player"]["total"], 101)
+        self.assertEqual(
+            records["new-player"]["profile_url"],
+            "https://njrecordbook.com/career/marlboro/new-player/",
+        )
+
+    def test_honors_add_new_milestone_card_once(self):
+        source = (Path(update_stats.ROOT) / "honors.html").read_text(encoding="utf-8")
+        roster = {
+            "tylerscarpino": {"id": "tyler-scarpino", "name": "Tyler Scarpino"},
+            "newgoalie": {"id": "new-goalie", "name": "New Goalie"},
+        }
+        records = {
+            "points": {
+                "tyler-scarpino": {
+                    "name": "Tyler Scarpino",
+                    "total": 101,
+                    "profile_url": "https://njrecordbook.com/career/marlboro/tyler-scarpino/",
+                }
+            },
+            "saves": {
+                "new-goalie": {
+                    "name": "New Goalie",
+                    "total": 1001,
+                    "profile_url": "https://njrecordbook.com/career/marlboro/new-goalie/",
+                }
+            }
+        }
+
+        updated = update_stats.update_honors(source, [], roster, records)
+        updated_again = update_stats.update_honors(updated, [], roster, records)
+        updated_after_game = update_stats.update_honors(
+            updated_again,
+            [{
+                "scoring": [["Tyler Scarpino", 1, 1]],
+                "goalies": [["New Goalie", 40, 36, 4, ".900"]],
+            }],
+            roster,
+            records,
+        )
+
+        self.assertEqual(updated_after_game.count('data-player-id="tyler-scarpino"'), 1)
+        self.assertEqual(updated_after_game.count('data-player-id="new-goalie"'), 1)
+        self.assertIn("103 career points", updated_after_game)
+        self.assertIn("1,037 career saves", updated_after_game)
+
     def test_schedule_moves_finalized_game_out_of_upcoming(self):
         source = """
         <table><tbody>

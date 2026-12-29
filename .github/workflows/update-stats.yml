@@ -39,6 +39,6 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games.json players.json schedule.html honors.html
+          git add games.json players.json stats-meta.json schedule.html honors.html
           git commit -m "Update hockey stats from NJ.com"
           git push

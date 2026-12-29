@@ -2,6 +2,7 @@ import html
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -12,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SEASON_URL = "https://highschoolsports.nj.com/school/marlboro-marlboro/boysicehockey/season/2026-2027"
 STATS_URL = f"{SEASON_URL}/stats"
 GAME_URL = "https://highschoolsports.nj.com/game/{}"
+CAREER_POINTS_URL = "https://njrecordbook.com/boys-ice-hockey/marlboro/records/?stat=total_points"
+CAREER_SAVES_URL = "https://njrecordbook.com/boys-ice-hockey/marlboro/records/?stat=total_saves"
 SKATER_STATS = {
     "G": "goals",
     "A": "assists",
@@ -363,6 +366,40 @@ def parse_season_stats(source, players_by_name):
     }
 
 
+def parse_career_records(source, stat_column, players_by_name):
+    records = {}
+    for table in parse_tables(source):
+        columns = header_map(table, {"PLAYER", stat_column})
+        if not columns:
+            continue
+        for row in table["rows"]:
+            if len(row["cells"]) <= max(columns["PLAYER"], columns[stat_column]):
+                continue
+            matched_profile = next(
+                (
+                    (link, candidate)
+                    for link in row["links"]
+                    if link["href"].startswith("/career/marlboro/")
+                    for candidate in players_by_name.values()
+                    if normalize_name(link["text"]).endswith(normalize_name(candidate["name"]))
+                ),
+                None,
+            )
+            if not matched_profile:
+                continue
+            profile, player = matched_profile
+            if player["id"] in records:
+                raise UpdateError(f"NJ Record Book lists {player['name']} more than once.")
+            records[player["id"]] = {
+                "name": player["name"],
+                "total": parse_count(row["cells"][columns[stat_column]]),
+                "profile_url": f"https://njrecordbook.com{profile['href']}",
+            }
+    if not records:
+        raise UpdateError(f"Could not find active players in the NJ Record Book {stat_column.lower()} table.")
+    return records
+
+
 def find_total_row(tables, stat_fields):
     required = set(stat_fields)
     for table in tables:
@@ -457,7 +494,40 @@ def update_schedule(source, new_games, schedule_by_id):
     return source
 
 
-def update_honors(source, games, players_by_name):
+def render_milestone_card(player_id, record, record_type):
+    total = record["total"]
+    is_points = record_type == "points"
+    mark = f"{total:,}"
+    club = "100-point club" if is_points else "1,000-save club"
+    total_text = f"{mark} career points" if is_points else f"{mark} career saves"
+    return (
+        f'<article class="honor-milestone" data-player-id="{html.escape(player_id, quote=True)}">'
+        f'<div class="honor-milestone-mark" aria-hidden="true">{mark}</div>'
+        f'<div class="honor-milestone-copy">'
+        f'<p class="honor-milestone-label">{club}</p>'
+        f'<h3>{html.escape(record["name"])}</h3>'
+        f'<p class="honor-milestone-total">{total_text}</p>'
+        f'<a class="honor-milestone-link" href="{html.escape(record["profile_url"], quote=True)}">'
+        'NJ Record Book profile <span aria-hidden="true">↗</span></a>'
+        "</div></article>"
+    )
+
+
+def add_milestone_cards(source, record_type, cards):
+    if not cards:
+        return source
+    marker = record_type.upper()
+    start = f"<!-- AUTO-{marker}-MILESTONES-START -->"
+    end = f"<!-- AUTO-{marker}-MILESTONES-END -->"
+    match = re.search(f"({re.escape(start)})(.*?)({re.escape(end)})", source, re.DOTALL)
+    if not match:
+        raise UpdateError(f"Could not find the automatic {record_type} milestone section in honors.html.")
+    existing = match.group(2).strip()
+    content = "\n              ".join(part for part in (existing, *cards) if part)
+    return source[:match.start()] + start + "\n              " + content + "\n              " + end + source[match.end():]
+
+
+def update_honors(source, games, players_by_name, career_records=None):
     scoring_by_id = {}
     saves_by_id = {}
     for game in games:
@@ -486,19 +556,23 @@ def update_honors(source, games, players_by_name):
         body = match.group(3)
         if player_id in scoring_by_id:
             goals, assists = scoring_by_id[player_id]
-            total_pattern = re.compile(r"(\d[\d,]*) points · (\d[\d,]*) G, (\d[\d,]*) A")
+            total_pattern = re.compile(
+                r"(\d[\d,]*) (points|career points)(?: · (\d[\d,]*) G, (\d[\d,]*) A)?"
+            )
             total_match = total_pattern.search(body)
             if not total_match:
                 raise UpdateError(f"Could not update the career points milestone for {player_id}.")
-            points, career_goals, career_assists = map(
-                lambda value: int(value.replace(",", "")),
-                total_match.groups(),
-            )
-            body = total_pattern.sub(
-                f"{points + goals + assists} points · {career_goals + goals} G, {career_assists + assists} A",
-                body,
-                count=1,
-            )
+            points = int(total_match.group(1).replace(",", ""))
+            if total_match.group(3) and total_match.group(4):
+                career_goals = int(total_match.group(3).replace(",", ""))
+                career_assists = int(total_match.group(4).replace(",", ""))
+                updated_total = (
+                    f"{points + goals + assists} points · "
+                    f"{career_goals + goals} G, {career_assists + assists} A"
+                )
+            else:
+                updated_total = f"{points + goals + assists} career points"
+            body = total_pattern.sub(updated_total, body, count=1)
             mark_pattern = re.compile(
                 r'(<div class="honor-milestone-mark" aria-hidden="true">)([\d,]+)(</div>)'
             )
@@ -534,6 +608,16 @@ def update_honors(source, games, players_by_name):
     expected_ids = set(scoring_by_id) | set(saves_by_id)
     if updated_ids != expected_ids.intersection({match.group(2) for match in card_pattern.finditer(source)}):
         raise UpdateError("One or more active record milestone cards could not be updated.")
+
+    existing_ids = {match.group(2) for match in card_pattern.finditer(result)}
+    career_records = career_records or {}
+    for record_type, threshold in (("points", 100), ("saves", 1000)):
+        cards = []
+        for player_id, record in career_records.get(record_type, {}).items():
+            if record["total"] >= threshold and player_id not in existing_ids:
+                cards.append(render_milestone_card(player_id, record, record_type))
+                existing_ids.add(player_id)
+        result = add_milestone_cards(result, record_type, cards)
     return result
 
 
@@ -587,6 +671,7 @@ def main():
     players_path = ROOT / "players.json"
     schedule_path = ROOT / "schedule.html"
     honors_path = ROOT / "honors.html"
+    stats_meta_path = ROOT / "stats-meta.json"
     games_data = load_json(games_path)
     players_data = load_json(players_path)
     if not isinstance(games_data.get("games"), list) or not isinstance(players_data.get("players"), list):
@@ -598,36 +683,47 @@ def main():
     new_schedule_entries = [
         entry for entry in schedule if entry["final"] and entry["id"] not in existing_ids
     ]
-    if not new_schedule_entries:
-        print("No new final games.")
-        return
-
     new_games = [
         parse_game(fetch_html(GAME_URL.format(entry["id"])), entry, players_by_name)
         for entry in new_schedule_entries
     ]
-    all_games = games_data["games"] + new_games
-    season_stats = parse_season_stats(fetch_html(STATS_URL), players_by_name)
-    verify_season_totals(all_games, season_stats)
+    schedule_html = None
+    if new_games:
+        all_games = games_data["games"] + new_games
+        season_stats = parse_season_stats(fetch_html(STATS_URL), players_by_name)
+        verify_season_totals(all_games, season_stats)
+        schedule_html = update_schedule(
+            schedule_path.read_text(encoding="utf-8"),
+            new_games,
+            {entry["id"]: entry for entry in new_schedule_entries},
+        )
+        update_players(players_data["players"], season_stats)
+        games_data["games"] = all_games
 
-    schedule_html = update_schedule(
-        schedule_path.read_text(encoding="utf-8"),
-        new_games,
-        {entry["id"]: entry for entry in new_schedule_entries},
-    )
+    career_records = {
+        "points": parse_career_records(fetch_html(CAREER_POINTS_URL), "POINTS", players_by_name),
+        "saves": parse_career_records(fetch_html(CAREER_SAVES_URL), "SAVES", players_by_name),
+    }
+    honors_source = honors_path.read_text(encoding="utf-8")
     honors_html = update_honors(
-        honors_path.read_text(encoding="utf-8"),
+        honors_source,
         new_games,
         players_by_name,
+        career_records,
     )
-    update_players(players_data["players"], season_stats)
-    games_data["games"] = all_games
-
-    save_json(games_path, games_data)
-    save_json(players_path, players_data)
-    schedule_path.write_text(schedule_html, encoding="utf-8")
-    honors_path.write_text(honors_html, encoding="utf-8")
-    print(f"Added {len(new_games)} final game(s): {', '.join(game['id'] for game in new_games)}.")
+    if new_games:
+        stats_meta = load_json(stats_meta_path)
+        stats_meta["lastUpdated"] = datetime.now(timezone.utc).date().isoformat()
+        save_json(games_path, games_data)
+        save_json(players_path, players_data)
+        save_json(stats_meta_path, stats_meta)
+        schedule_path.write_text(schedule_html, encoding="utf-8")
+        print(f"Added {len(new_games)} final game(s): {', '.join(game['id'] for game in new_games)}.")
+    else:
+        print("No new final games.")
+    if honors_html != honors_source:
+        honors_path.write_text(honors_html, encoding="utf-8")
+        print("Updated active career milestone cards.")
 
 
 if __name__ == "__main__":

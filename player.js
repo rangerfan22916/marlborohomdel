@@ -4,6 +4,11 @@ const profileError = document.querySelector("#profile-error");
 const profileStats = document.querySelector("#profile-stats");
 const noProfileStats = document.querySelector("#profile-no-stats");
 const profileBackLink = document.querySelector("#profile-back-link");
+const profileGamesMessage = document.querySelector("#profile-games-message");
+const profileGamesNote = document.querySelector("#profile-games-note");
+const profileGamesTable = document.querySelector("#profile-games-table");
+const profileGamesHead = document.querySelector("#profile-games-head");
+const profileGamesRows = document.querySelector("#profile-games-rows");
 const positionLabels = { F: "Forward", D: "Defense", G: "Goaltender" };
 
 function addStatGroup(title, values) {
@@ -29,8 +34,105 @@ function addStatGroup(title, values) {
   profileStats.append(group);
 }
 
+function normalizedName(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function addGameCell(row, value) {
+  const cell = document.createElement("td");
+  cell.textContent = value;
+  row.append(cell);
+  return cell;
+}
+
+function setGameLogHead(labels) {
+  const row = document.createElement("tr");
+  labels.forEach((label) => {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    row.append(cell);
+  });
+  profileGamesHead.replaceChildren(row);
+}
+
+function addGameLogBaseCells(row, game) {
+  addGameCell(row, game.date);
+  const opponentCell = document.createElement("td");
+  const location = document.createElement("span");
+  location.className = `game-site ${game.site === "at" ? "away-game" : "home-game"}`;
+  location.textContent = game.site;
+  const link = document.createElement("a");
+  link.href = `game.html?game=${encodeURIComponent(game.id)}`;
+  link.textContent = game.opponent;
+  opponentCell.append(location, link);
+  row.append(opponentCell);
+
+  const outcome = game.teamScore > game.opponentScore
+    ? "W"
+    : game.teamScore < game.opponentScore ? "L" : "T";
+  addGameCell(row, `${outcome} ${game.teamScore}-${game.opponentScore}`);
+}
+
+async function loadPlayerGameLog(player) {
+  const response = await fetch("games.json", { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Could not load games.json (${response.status}).`);
+  }
+  const data = await response.json();
+  if (!Array.isArray(data.games)) {
+    throw new Error("games.json must contain a games array.");
+  }
+
+  const games = data.games.slice().reverse();
+  const isGoalie = player.position === "G";
+  setGameLogHead(
+    isGoalie
+      ? ["Date", "Opponent", "Result", "SA", "Saves", "GA", "SV%"]
+      : ["Date", "Opponent", "Result", "G", "A", "P"]
+  );
+
+  if (isGoalie) {
+    const appearances = games.flatMap((game) => {
+      const goalie = game.goalies.find((entry) => normalizedName(entry[0]) === normalizedName(player.name));
+      return goalie ? [{ game, goalie }] : [];
+    });
+    if (!appearances.length) {
+      profileGamesMessage.textContent = "No goalie appearances are recorded yet.";
+      return;
+    }
+    appearances.forEach(({ game, goalie }) => {
+      const row = document.createElement("tr");
+      addGameLogBaseCells(row, game);
+      goalie.slice(1).forEach((value) => addGameCell(row, value));
+      profileGamesRows.append(row);
+    });
+  } else {
+    if (!games.length) {
+      profileGamesMessage.textContent = "No completed games are available yet.";
+      return;
+    }
+    games.forEach((game) => {
+      const scoring = game.scoring.find((entry) => normalizedName(entry[0]) === normalizedName(player.name));
+      const goals = scoring?.[1] ?? 0;
+      const assists = scoring?.[2] ?? 0;
+      const row = document.createElement("tr");
+      addGameLogBaseCells(row, game);
+      [goals, assists, goals + assists].forEach((value) => addGameCell(row, String(value)));
+      profileGamesRows.append(row);
+    });
+    profileGamesNote.textContent =
+      "Zeroes mean no goals or assists were recorded; the game data does not track player appearances.";
+    profileGamesNote.hidden = false;
+  }
+
+  profileGamesTable.hidden = false;
+  profileGamesMessage.textContent = "";
+  profileGamesMessage.hidden = true;
+}
+
 async function loadPlayerProfile() {
-  const response = await fetch("players.json");
+  const response = await fetch("players.json", { cache: "no-store" });
   if (!response.ok) {
     throw new Error(`Could not load players.json (${response.status}).`);
   }
@@ -123,6 +225,10 @@ async function loadPlayerProfile() {
 
   profile.hidden = false;
   profileMessage.textContent = "";
+  loadPlayerGameLog(player).catch((error) => {
+    console.error(error);
+    profileGamesMessage.textContent = `Game log unavailable: ${error.message}`;
+  });
 }
 
 loadPlayerProfile().catch((error) => {

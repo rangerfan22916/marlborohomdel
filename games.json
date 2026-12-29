@@ -28,8 +28,8 @@
       "teamScore": 4,
       "opponentScore": 3,
       "periods": [["1st", 1, 0], ["2nd", 1, 1], ["3rd", 2, 2]],
-      "teamShots": 33,
-      "opponentShots": 27,
+      "teamShots": 27,
+      "opponentShots": 33,
       "scoring": [
         ["Michael Berardino", 1, 2],
         ["Chris Drew", 1, 0],
@@ -153,8 +153,8 @@
       "teamScore": 2,
       "opponentScore": 1,
       "periods": [["1st", 0, 0], ["2nd", 1, 1], ["3rd", 0, 0], ["OT", 1, 0]],
-      "teamShots": 38,
-      "opponentShots": 29,
+      "teamShots": 29,
+      "opponentShots": 38,
       "scoring": [
         ["Sasha Saks", 1, 1],
         ["Chris Drew", 1, 0],

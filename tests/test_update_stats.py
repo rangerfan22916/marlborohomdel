@@ -1,0 +1,135 @@
+import unittest
+from pathlib import Path
+
+from scripts import update_stats
+
+
+class UpdateStatsTests(unittest.TestCase):
+    def test_schedule_only_marks_result_rows_final(self):
+        source = """
+        <table>
+          <tr><th>Date</th><th>Opponent</th><th>Result</th><th>W-L</th></tr>
+          <tr>
+            <td>Mon, 12/28</td>
+            <td><a href="/game/1254581">vs Manasquan/Point Beach</a> Winding River Holiday Tournament</td>
+            <td>W 8-5</td><td>11-0</td><td><a href="/game/1254581">Result</a></td>
+          </tr>
+          <tr>
+            <td>Mon, 1/4</td>
+            <td><a href="/game/1176124">vs Brick</a></td>
+            <td>7:45pm</td><td></td><td><a href="/game/1176124">Pre-Game</a></td>
+          </tr>
+        </table>
+        """
+
+        games = update_stats.parse_schedule(source)
+
+        self.assertEqual(len(games), 2)
+        self.assertTrue(games[0]["final"])
+        self.assertEqual(games[0]["opponent"], "Manasquan/Point Beach")
+        self.assertTrue(games[0]["tournament"])
+        self.assertFalse(games[1]["final"])
+
+    def test_parse_game_reconciles_period_and_player_stats(self):
+        source = """
+        <a href="/school/marlboro-marlboro/boysicehockey/season/2026-2027">Marlboro/Holmdel M</a>
+        <table>
+          <tr><th></th><th>1</th><th>2</th><th>3</th><th>Final</th></tr>
+          <tr><td>Opponent (3-5)</td><td>2</td><td>2</td><td>1</td><td>5</td></tr>
+          <tr><td>Marlboro/Holmdel (11-0)</td><td>2</td><td>0</td><td>6</td><td>8</td></tr>
+        </table>
+        <table>
+          <tr><th></th><th>G</th><th>A</th><th>P</th><th>GWG</th><th>EVG</th><th>PPG</th><th>SHG</th><th>OTG</th></tr>
+          <tr><td>Sasha Saks #13</td><td>8</td><td>3</td><td>11</td><td>1</td><td>3</td><td>1</td><td>0</td><td>0</td></tr>
+        </table>
+        <table>
+          <tr><th></th><th>SA</th><th>Saves</th><th>GA</th><th>SV%</th><th>SO</th><th>GP</th></tr>
+          <tr><td>Nick Silacci #1</td><td>43</td><td>38</td><td>5</td><td>.884</td><td>0</td><td>1</td></tr>
+        </table>
+        <table><tr><th></th><th>MB</th><th>M</th></tr>
+          <tr><td>Shots on Goal</td><td>43</td><td>46</td></tr>
+        </table>
+        """
+        roster = {
+            "sashasaks": {"id": "sasha-saks", "name": "Sasha Saks", "position": "F"},
+            "nicksilacci": {"id": "nick-silacci", "name": "Nick Silacci", "position": "G"},
+        }
+        scheduled = {
+            "id": "1254581",
+            "date": "Mon, 12/28",
+            "opponent": "Opponent",
+            "site": "vs",
+            "scheduled_score": (8, 5),
+        }
+
+        game = update_stats.parse_game(source, scheduled, roster)
+
+        self.assertEqual(game["periods"], [["1st", 2, 2], ["2nd", 0, 2], ["3rd", 6, 1]])
+        self.assertEqual(game["scoring"], [["Sasha Saks", 8, 3]])
+        self.assertEqual(game["goalies"], [["Nick Silacci", 43, 38, 5, ".884"]])
+        self.assertEqual((game["teamShots"], game["opponentShots"]), (46, 43))
+
+    def test_season_totals_reject_stale_source_data(self):
+        with self.assertRaisesRegex(update_stats.UpdateError, "source may still be updating"):
+            update_stats.verify_season_totals(
+                [{"scoring": [["Sasha Saks", 1, 2]]}],
+                {"totals": {"goals": 0, "assists": 2}},
+            )
+
+    def test_json_formatter_keeps_short_nested_stats_inline(self):
+        formatted = update_stats.format_json({"periods": [["1st", 2, 2], ["2nd", 0, 2]]})
+
+        self.assertIn('"periods": [["1st", 2, 2], ["2nd", 0, 2]]', formatted)
+
+    def test_schedule_moves_finalized_game_out_of_upcoming(self):
+        source = """
+        <table><tbody>
+          <tr><td>Previously played</td></tr>
+          <!-- AUTO-RESULTS-START -->
+              <!-- AUTO-RESULTS-END -->
+        </tbody></table>
+        <table><tbody>
+          <tr data-source-game-id="1254581"><td>Mon, 12/28</td><td>Opponent</td></tr>
+        </tbody></table>
+        """
+        game = {
+            "id": "1254581",
+            "date": "Mon, 12/28",
+            "teamScore": 8,
+            "opponentScore": 5,
+        }
+        scheduled = {
+            "id": "1254581",
+            "date": "Mon, 12/28",
+            "opponent": "Opponent",
+            "site": "vs",
+            "record": "11-0",
+            "tournament": False,
+        }
+
+        updated = update_stats.update_schedule(source, [game], {"1254581": scheduled})
+
+        self.assertIn('href="game.html?game=1254581"', updated)
+        self.assertNotIn('data-source-game-id="1254581"', updated)
+        self.assertIn("W 8-5", updated)
+
+    def test_active_honor_cards_increment_from_new_game(self):
+        source = (Path(update_stats.ROOT) / "honors.html").read_text(encoding="utf-8")
+        roster = {
+            "sashasaks": {"id": "sasha-saks", "name": "Sasha Saks", "position": "F"},
+            "nicksilacci": {"id": "nick-silacci", "name": "Nick Silacci", "position": "G"},
+        }
+        game = {
+            "scoring": [["Sasha Saks", 1, 3]],
+            "goalies": [["Nick Silacci", 43, 38, 5, ".884"]],
+        }
+
+        updated = update_stats.update_honors(source, [game], roster)
+
+        self.assertIn("110 points · 52 G, 58 A", updated)
+        self.assertIn("1,214 career saves", updated)
+        self.assertIn("115 points · 38 G, 77 A", updated)
+
+
+if __name__ == "__main__":
+    unittest.main()

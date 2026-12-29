@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#101f52">
     <meta name="description" content="Marlboro-Holmdel Mustangs 2026–27 player and team statistics.">
     <title>Stats | Marlboro // Holmdel Ice Hockey</title>
-    <link rel="stylesheet" href="style.css?v=20261228-mobile-nav">
+    <link rel="stylesheet" href="style.css?v=20261229-stats-polish">
   </head>
   <body>
     <header class="site-header">
@@ -26,14 +26,31 @@
     </header>
 
     <main class="page-width stats-page">
-      <header class="page-heading">
-        <p class="eyebrow">2026–27 · Marlboro-Holmdel</p>
-        <h1>Team stats</h1>
+      <header class="stats-hero">
+        <div class="stats-hero-copy">
+          <p class="eyebrow">2026–27 · Marlboro-Holmdel</p>
+          <h1>Team stats</h1>
+          <p>One team. Every number tells a story.</p>
+        </div>
+        <img class="stats-hero-logo" src="logo.png" alt="">
       </header>
       <p id="stats-last-updated" class="source-note">Loading update status…</p>
       <p id="stats-message" class="data-message" role="status" aria-live="polite">Loading stats…</p>
       <div id="stats-content" hidden>
-        <div class="team-stat-grid" id="team-stat-grid"></div>
+        <section class="stats-overview" aria-labelledby="stats-overview-title">
+          <header class="stats-overview-heading">
+            <p class="eyebrow">Season snapshot</p>
+            <h2 id="stats-overview-title">Mustangs at a glance</h2>
+          </header>
+          <div class="stats-spotlight-grid" id="stats-spotlight-grid"></div>
+        </section>
+        <section class="stats-total-section" aria-labelledby="stats-totals-title">
+          <header class="stats-overview-heading">
+            <p class="eyebrow">The numbers</p>
+            <h2 id="stats-totals-title">Team totals</h2>
+          </header>
+          <div class="team-stat-grid" id="team-stat-grid"></div>
+        </section>
         <section class="stats-section team-leaders-section" aria-labelledby="team-leaders-title">
           <h2 id="team-leaders-title">Team Leaders</h2>
           <div class="team-leader-grid" id="team-leader-grid"></div>
@@ -64,6 +81,6 @@
       <a class="footer-brand" href="index.html"><img src="logo.png" alt=""><span>Marlboro // Holmdel Ice Hockey</span></a>
       <span class="footer-season">2026–27 · Home of the Mustangs</span>
     </footer>
-    <script src="stats.js?v=20261228-status"></script>
+    <script src="stats.js?v=20261229-stats-polish"></script>
   </body>
 </html>

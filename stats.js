@@ -1,5 +1,6 @@
 const statsMessage = document.querySelector("#stats-message");
 const statsContent = document.querySelector("#stats-content");
+const statsSpotlightGrid = document.querySelector("#stats-spotlight-grid");
 const scoringRows = document.querySelector("#scoring-rows");
 const goaltendingRows = document.querySelector("#goaltending-rows");
 const teamLeaderGrid = document.querySelector("#team-leader-grid");
@@ -21,9 +22,9 @@ function addPlayerLink(row, player) {
   row.append(cell);
 }
 
-function makeSummaryTile(label, value) {
+function makeSummaryTile(label, value, variant = "") {
   const tile = document.createElement("div");
-  tile.className = "team-stat-tile";
+  tile.className = `team-stat-tile${variant ? ` team-stat-tile--${variant}` : ""}`;
   const result = document.createElement("strong");
   result.textContent = value;
   const caption = document.createElement("span");
@@ -100,14 +101,31 @@ loadStatsLastUpdated().catch((error) => {
 });
 
 async function loadTeamStats() {
-  const response = await fetch("players.json", { cache: "no-store" });
-  if (!response.ok) {
-    throw new Error(`Could not load players.json (${response.status}).`);
+  const [playersResponse, gamesResponse, scheduleResponse] = await Promise.all([
+    fetch("players.json", { cache: "no-store" }),
+    fetch("games.json", { cache: "no-store" }),
+    fetch("schedule.html", { cache: "no-store" })
+  ]);
+  if (!playersResponse.ok) {
+    throw new Error(`Could not load players.json (${playersResponse.status}).`);
+  }
+  if (!gamesResponse.ok) {
+    throw new Error(`Could not load games.json (${gamesResponse.status}).`);
+  }
+  if (!scheduleResponse.ok) {
+    throw new Error(`Could not load schedule.html (${scheduleResponse.status}).`);
   }
 
-  const data = await response.json();
+  const [data, gamesData, scheduleHtml] = await Promise.all([
+    playersResponse.json(),
+    gamesResponse.json(),
+    scheduleResponse.text()
+  ]);
   if (!Array.isArray(data.players)) {
     throw new Error("players.json must contain a players array.");
+  }
+  if (!Array.isArray(gamesData.games)) {
+    throw new Error("games.json must contain a games array.");
   }
 
   const skaters = data.players.filter((player) => player.position === "F" || player.position === "D");
@@ -150,6 +168,32 @@ async function loadTeamStats() {
     const value = Number(player.stats.goaltending.shotsAgainst);
     return sum + (Number.isFinite(value) ? value : 0);
   }, 0);
+  const wins = gamesData.games.filter((game) => game.teamScore > game.opponentScore).length;
+  const losses = gamesData.games.filter((game) => game.teamScore < game.opponentScore).length;
+  const ties = gamesData.games.length - wins - losses;
+  const record = ties ? `${wins}-${losses}-${ties}` : `${wins}-${losses}`;
+  const goalsFor = gamesData.games.reduce((sum, game) => sum + Number(game.teamScore || 0), 0);
+  const goalsAgainst = gamesData.games.reduce((sum, game) => sum + Number(game.opponentScore || 0), 0);
+  let streakCount = 0;
+  let streakType = "";
+  for (const game of gamesData.games.slice().reverse()) {
+    const outcome = game.teamScore === game.opponentScore
+      ? "T"
+      : game.teamScore > game.opponentScore ? "W" : "L";
+    if (!streakType) streakType = outcome;
+    if (outcome !== streakType) break;
+    streakCount += 1;
+  }
+  const scheduleDocument = new DOMParser().parseFromString(scheduleHtml, "text/html");
+  const gamesRemaining = scheduleDocument.querySelectorAll("#upcoming .schedule-game-card").length;
+
+  const goalDifferential = goalsFor - goalsAgainst;
+  statsSpotlightGrid.append(
+    makeSummaryTile("Season record", record, "record"),
+    makeSummaryTile("Winning streak", `${streakCount}${streakType}`, "streak"),
+    makeSummaryTile("Goal differential", `${goalDifferential > 0 ? "+" : ""}${goalDifferential}`, "differential"),
+    makeSummaryTile("Games remaining", String(gamesRemaining), "remaining")
+  );
 
   document.querySelector("#team-stat-grid").append(
     makeSummaryTile("Goals", String(numericTotal(data.players, "goals"))),

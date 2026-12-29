@@ -47,6 +47,11 @@ function showGame(game, players) {
   const playersById = new Map(players.map((player) => [player.id, player]));
 
   document.title = `${game.opponent} | Marlboro // Holmdel Ice Hockey`;
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", `${game.opponent} | Marlboro // Holmdel Ice Hockey`);
+  document.querySelector('meta[property="og:description"]')?.setAttribute(
+    "content",
+    `Marlboro-Holmdel ${game.teamScore}, ${game.opponent} ${game.opponentScore} · ${game.date}`
+  );
   document.querySelector("#game-date").textContent = `2026–27 · ${game.date}`;
   document.querySelector("#game-title").textContent = game.opponent;
   document.querySelector("#game-location").textContent = `${game.site === "vs" ? "Home" : "Away"} · ${game.site} ${game.opponent}`;

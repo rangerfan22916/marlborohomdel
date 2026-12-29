@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101f52">
     <meta name="description" content="Marlboro-Holmdel Mustangs ice hockey: team, roster, schedule, and program honors.">
+    <meta property="og:title" content="Marlboro // Holmdel Ice Hockey">
+    <meta property="og:description" content="Team, roster, schedule, scores, stats, and program honors for the Marlboro-Holmdel Mustangs.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="logo.png">
     <title>Marlboro // Holmdel Ice Hockey</title>
-    <link rel="stylesheet" href="style.css?v=20261228-mobile-nav">
+    <link rel="stylesheet" href="style.css?v=20261229-schedule-polish">
   </head>
   <body>
     <header class="site-header">
@@ -39,6 +43,18 @@
           <a class="button button-outline" href="roster.html">Meet the team</a>
         </div>
         <span class="hero-scroll" aria-hidden="true">MUSTANGS · MARLBORO · HOLMDEL</span>
+      </section>
+
+      <section class="next-game-banner" id="next-game-banner" aria-label="Next game" hidden>
+        <div class="next-game-main">
+          <p class="eyebrow">Next game</p>
+          <h2 id="next-game-title">Loading schedule…</h2>
+          <p id="next-game-details"></p>
+        </div>
+        <div class="next-game-actions">
+          <span id="next-game-countdown"></span>
+          <a class="button" id="next-game-link" href="schedule.html#upcoming">View schedule</a>
+        </div>
       </section>
 
       <section class="home-content">
@@ -91,16 +107,19 @@
             <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dhf9pTuIFEw/" data-instgrm-version="14">
               <a href="https://www.instagram.com/p/Dhf9pTuIFEw/" target="_blank" rel="noopener noreferrer">View Tyler Scarpino’s senior-night post on Instagram</a>
             </blockquote>
+            <a class="instagram-fallback" href="https://www.instagram.com/p/Dhf9pTuIFEw/" target="_blank" rel="noopener noreferrer">View Tyler Scarpino’s senior-night post on Instagram</a>
           </div>
           <div class="instagram-embed">
             <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhbCI4dI-ws/" data-instgrm-version="14">
               <a href="https://www.instagram.com/p/DhbCI4dI-ws/" target="_blank" rel="noopener noreferrer">View Sasha Saks’s 100-point post on Instagram</a>
             </blockquote>
+            <a class="instagram-fallback" href="https://www.instagram.com/p/DhbCI4dI-ws/" target="_blank" rel="noopener noreferrer">View Sasha Saks’s 100-point post on Instagram</a>
           </div>
           <div class="instagram-embed">
             <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhayNAmpMGg/" data-instgrm-version="14">
               <a href="https://www.instagram.com/p/DhayNAmpMGg/" target="_blank" rel="noopener noreferrer">View Nick Silacci’s senior-night post on Instagram</a>
             </blockquote>
+            <a class="instagram-fallback" href="https://www.instagram.com/p/DhayNAmpMGg/" target="_blank" rel="noopener noreferrer">View Nick Silacci’s senior-night post on Instagram</a>
           </div>
         </div>
       </section>
@@ -113,6 +132,18 @@
       </a>
       <span class="footer-season">2026–27 · Home of the Mustangs</span>
     </footer>
+    <script src="next-game.js?v=20261229"></script>
     <script async src="https://www.instagram.com/embed.js"></script>
+    <script>
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          document.querySelectorAll(".instagram-embed").forEach((embed) => {
+            if (embed.querySelector("iframe")) {
+              embed.querySelector(".instagram-fallback")?.remove();
+            }
+          });
+        }, 4000);
+      });
+    </script>
   </body>
 </html>

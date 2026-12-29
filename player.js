@@ -158,6 +158,14 @@ async function loadPlayerProfile() {
   }
 
   document.title = `${player.name} | Marlboro // Holmdel Ice Hockey`;
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", `${player.name} | Marlboro // Holmdel Ice Hockey`);
+  document.querySelector('meta[property="og:description"]')?.setAttribute(
+    "content",
+    `${player.classYear || "2026–27"} · ${positionLabels[player.position] || "Player"} · #${player.number ?? "—"}`
+  );
+  if (player.photo) {
+    document.querySelector('meta[property="og:image"]')?.setAttribute("content", player.photo);
+  }
   document.querySelector("#profile-name").textContent = player.name;
   document.querySelector("#profile-number").textContent =
     Number.isInteger(player.number) ? String(player.number) : "—";

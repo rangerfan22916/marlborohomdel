@@ -33,6 +33,26 @@ GOALIE_STATS = {
     "SO": "shutouts",
     "GP": "gamesPlayed",
 }
+OPPONENT_LOGOS = {
+    "redbankjacksonsouthamboy": ("Redbank-jackson-southamboy.png", "Red Bank/Jackson/South Amboy"),
+    "catholic": ("RedBankCatholic.png", "Red Bank Catholic"),
+    "freeholdbororaritancoltsneck": ("FreeholdBoro.png", "Freehold Boro"),
+    "howellmatawan": ("Howell.png", "Howell"),
+    "gloucestercatholic": ("GlousterCatholic.png", "Gloucester Catholic"),
+    "middletownsouth": ("middletownsouth.png", "Middletown South"),
+    "tomsriver": ("Tomsriver.png", "Toms River"),
+    "christianbrothers": ("ChristianBrothers.png", "Christian Brothers"),
+    "oceanshoremonmouth": ("Ocean.png", "Ocean"),
+    "laceybarnegat": ("Lacey.png", "Lacey"),
+    "manasquanpointbeach": ("Manasquan.png", "Manasquan"),
+    "brick": ("Brick.png", "Brick"),
+    "middletownnorth": ("middletownnorth.png", "Middletown North"),
+    "wallkeansburghenryhudson": ("wall.png", "Wall"),
+    "manalapan": ("manalapan.png", "Manalapan"),
+    "freeholdtownshippointboro": ("freeholdtownship.png", "Freehold Township"),
+    "bridgewaterraritan": ("bridgewater-raritan.png", "Bridgewater-Raritan"),
+    "hunterdoncentral": ("hunerdoncentral.png", "Hunterdon Central"),
+}
 
 
 class UpdateError(Exception):
@@ -453,14 +473,26 @@ def render_result_row(game, schedule_entry):
     if game["teamScore"] == game["opponentScore"]:
         result = "T"
     location_class = "away-game" if schedule_entry["site"] == "at" else "home-game"
+    site = "away" if schedule_entry["site"] == "at" else "home"
     tournament = '<span class="game-note">Winding River Holiday Tournament</span>' if schedule_entry["tournament"] else ""
     opponent = html.escape(schedule_entry["opponent"])
+    logo = OPPONENT_LOGOS.get(normalize_name(schedule_entry["opponent"]))
+    if logo:
+        filename, logo_name = logo
+        logo_markup = (
+            f'<div class="opponent-logo has-image" aria-label="{html.escape(logo_name, quote=True)} logo">'
+            f'<img src="photos/photos/{html.escape(filename, quote=True)}" alt=""></div>'
+        )
+    else:
+        logo_markup = '<div class="opponent-logo" data-colors="#263b70,#f4c220" aria-label="Opponent mark"><span>OPP</span></div>'
     return (
-        f'<tr><td>{html.escape(schedule_entry["date"])}</td><td>'
-        f'<span class="game-site {location_class}">{schedule_entry["site"]}</span>'
-        f'<a href="game.html?game={game["id"]}">{opponent}</a>{tournament}</td>'
-        f'<td class="{ "win" if result == "W" else "loss" }">{result} {game["teamScore"]}-{game["opponentScore"]}</td>'
-        f'<td>{html.escape(schedule_entry["record"])}</td></tr>'
+        f'<article class="schedule-result-card" data-site="{site}">'
+        f'<time>{html.escape(schedule_entry["date"])}</time>'
+        f'{logo_markup}'
+        f'<div class="schedule-result-copy"><span class="game-site {location_class}">{schedule_entry["site"]}</span>'
+        f'<a href="game.html?game={game["id"]}">{opponent}</a>{tournament}</div>'
+        f'<strong class="schedule-win">{result} {game["teamScore"]}-{game["opponentScore"]}</strong>'
+        f'<span class="schedule-record">{html.escape(schedule_entry["record"])}</span></article>'
     )
 
 
@@ -483,7 +515,8 @@ def update_schedule(source, new_games, schedule_by_id):
     for game in new_games:
         game_id = re.escape(game["id"])
         row_pattern = re.compile(
-            rf'<tr data-source-game-id="{game_id}">.*?</tr>',
+            rf'(?:<tr[^>]*data-source-game-id="{game_id}"[^>]*>.*?</tr>|'
+            rf'<article[^>]*data-source-game-id="{game_id}"[^>]*>.*?</article>)',
             re.DOTALL,
         )
         source, removed = row_pattern.subn("", source, count=1)

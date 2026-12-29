@@ -174,6 +174,26 @@ class UpdateStatsTests(unittest.TestCase):
         self.assertNotIn('data-source-game-id="1254581"', updated)
         self.assertIn("W 8-5", updated)
 
+    def test_schedule_result_uses_uploaded_opponent_logo(self):
+        row = update_stats.render_result_row(
+            {
+                "id": "1249683",
+                "teamScore": 3,
+                "opponentScore": 1,
+            },
+            {
+                "id": "1249683",
+                "date": "Tue, 12/15",
+                "opponent": "Gloucester Catholic",
+                "site": "vs",
+                "record": "5-0",
+                "tournament": False,
+            },
+        )
+
+        self.assertIn('src="photos/photos/GlousterCatholic.png"', row)
+        self.assertIn('class="opponent-logo has-image"', row)
+
     def test_active_honor_cards_increment_from_new_game(self):
         source = (Path(update_stats.ROOT) / "honors.html").read_text(encoding="utf-8")
         roster = {

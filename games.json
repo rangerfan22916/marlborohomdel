@@ -208,6 +208,27 @@
         ["Nick Silacci", 6, 6, 0, "1.000"],
         ["Adam Polakov", 30, 28, 2, ".933"]
       ]
+    },
+    {
+      "id": "1254581",
+      "date": "Mon, 12/28",
+      "opponent": "Manasquan/Point Beach",
+      "site": "vs",
+      "teamScore": 8,
+      "opponentScore": 5,
+      "periods": [["1st", 2, 2], ["2nd", 0, 2], ["3rd", 6, 1]],
+      "teamShots": 46,
+      "opponentShots": 43,
+      "scoring": [
+        ["Philip Revzin", 5, 2],
+        ["Sasha Saks", 1, 3],
+        ["Aiden Cash", 1, 0],
+        ["Tyler Scarpino", 1, 0],
+        ["Michael Berardino", 0, 1],
+        ["T.J. Wesch", 0, 2],
+        ["Chris Drew", 0, 2]
+      ],
+      "goalies": [["Nick Silacci", 43, 38, 5, ".884"]]
     }
   ]
 }

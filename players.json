@@ -14,12 +14,12 @@
       "stats": {
         "scoring": null,
         "goaltending": {
-          "shotsAgainst": "323",
-          "saves": "300",
-          "goalsAgainst": "23",
-          "savePercentage": ".929",
+          "shotsAgainst": "366",
+          "saves": "338",
+          "goalsAgainst": "28",
+          "savePercentage": ".923",
           "shutouts": "2",
-          "gamesPlayed": "10"
+          "gamesPlayed": "11"
         }
       }
     },
@@ -96,8 +96,8 @@
       "stats": {
         "scoring": {
           "goals": "7",
-          "assists": "4",
-          "points": "11",
+          "assists": "6",
+          "points": "13",
           "gameWinningGoals": "—",
           "evenStrengthGoals": "5",
           "powerPlayGoals": "—",
@@ -164,11 +164,11 @@
       "photo": "photos/photos/saks.jpg",
       "stats": {
         "scoring": {
-          "goals": "11",
-          "assists": "16",
-          "points": "27",
+          "goals": "12",
+          "assists": "19",
+          "points": "31",
           "gameWinningGoals": "2",
-          "evenStrengthGoals": "8",
+          "evenStrengthGoals": "9",
           "powerPlayGoals": "2",
           "shortHandedGoals": "—",
           "overtimeGoals": "1"
@@ -187,13 +187,13 @@
       "photo": "photos/photos/prevzin.jpg",
       "stats": {
         "scoring": {
-          "goals": "13",
-          "assists": "19",
-          "points": "32",
-          "gameWinningGoals": "2",
-          "evenStrengthGoals": "7",
-          "powerPlayGoals": "2",
-          "shortHandedGoals": "2",
+          "goals": "18",
+          "assists": "21",
+          "points": "39",
+          "gameWinningGoals": "3",
+          "evenStrengthGoals": "10",
+          "powerPlayGoals": "3",
+          "shortHandedGoals": "3",
           "overtimeGoals": "—"
         },
         "goaltending": null
@@ -210,11 +210,11 @@
       "photo": "photos/photos/cash.jpg",
       "stats": {
         "scoring": {
-          "goals": "1",
+          "goals": "2",
           "assists": "10",
-          "points": "11",
+          "points": "12",
           "gameWinningGoals": "—",
-          "evenStrengthGoals": "1",
+          "evenStrengthGoals": "2",
           "powerPlayGoals": "—",
           "shortHandedGoals": "—",
           "overtimeGoals": "—"
@@ -234,8 +234,8 @@
       "stats": {
         "scoring": {
           "goals": "—",
-          "assists": "5",
-          "points": "5",
+          "assists": "7",
+          "points": "7",
           "gameWinningGoals": "—",
           "evenStrengthGoals": "—",
           "powerPlayGoals": "—",
@@ -280,8 +280,8 @@
       "stats": {
         "scoring": {
           "goals": "15",
-          "assists": "9",
-          "points": "24",
+          "assists": "10",
+          "points": "25",
           "gameWinningGoals": "1",
           "evenStrengthGoals": "10",
           "powerPlayGoals": "1",
@@ -302,11 +302,11 @@
       "photo": "photos/photos/scarpino.jpg",
       "stats": {
         "scoring": {
-          "goals": "8",
+          "goals": "9",
           "assists": "5",
-          "points": "13",
+          "points": "14",
           "gameWinningGoals": "2",
-          "evenStrengthGoals": "3",
+          "evenStrengthGoals": "4",
           "powerPlayGoals": "2",
           "shortHandedGoals": "—",
           "overtimeGoals": "—"

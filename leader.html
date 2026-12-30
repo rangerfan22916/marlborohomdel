@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101f52">
+    <title>Team Leaders | Marlboro // Holmdel Ice Hockey</title>
+    <link rel="stylesheet" href="style.css?v=20261229-leaders">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-links nav-left">
+          <a href="index.html">Home</a>
+          <a href="roster.html">Roster</a>
+          <a href="schedule.html">Schedule</a>
+        </div>
+        <a class="brand" href="index.html" aria-label="Marlboro-Holmdel home"><img src="logo.png" alt="Marlboro-Holmdel Ice Hockey"></a>
+        <div class="nav-links nav-right">
+          <a href="stats.html" aria-current="page">Stats</a>
+          <a href="honors.html">Honors</a>
+          <a href="contacts.html">Contacts</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-width leader-page">
+      <a class="text-link leader-back" href="stats.html">← Back to team stats</a>
+      <header class="page-heading">
+        <p class="eyebrow">2026–27 · Marlboro-Holmdel</p>
+        <h1 id="leader-title">Team leaders</h1>
+        <p id="leader-description">Every player ranked for the 2026–27 season.</p>
+      </header>
+
+      <div class="leader-filter" role="group" aria-label="Choose a team leader ranking">
+        <a href="?category=points" data-category="points">Points</a>
+        <a href="?category=goals" data-category="goals">Goals</a>
+        <a href="?category=assists" data-category="assists">Assists</a>
+        <a href="?category=savePercentage" data-category="savePercentage">Save %</a>
+      </div>
+
+      <p id="leader-message" class="data-message" role="status" aria-live="polite">Loading rankings…</p>
+      <div class="leader-list" id="leader-list" hidden></div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="index.html"><img src="logo.png" alt=""><span>Marlboro // Holmdel Ice Hockey</span></a>
+      <span class="footer-season">2026–27 · Home of the Mustangs</span>
+    </footer>
+    <script src="leader.js?v=20261229"></script>
+  </body>
+</html>

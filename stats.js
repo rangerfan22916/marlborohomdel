@@ -33,10 +33,10 @@ function makeSummaryTile(label, value, variant = "") {
   return tile;
 }
 
-function makeLeaderCard(label, value, player) {
+function makeLeaderCard(label, value, player, rankingCategory) {
   const card = document.createElement("a");
   card.className = "team-leader-card";
-  card.href = `player.html?player=${encodeURIComponent(player.id)}`;
+  card.href = `leader.html?category=${encodeURIComponent(rankingCategory)}`;
 
   const image = document.createElement("img");
   image.src = player.photo;
@@ -45,9 +45,9 @@ function makeLeaderCard(label, value, player) {
   const caption = document.createElement("span");
   caption.className = "team-leader-caption";
 
-  const category = document.createElement("span");
-  category.className = "team-leader-category";
-  category.textContent = label;
+  const categoryLabel = document.createElement("span");
+  categoryLabel.className = "team-leader-category";
+  categoryLabel.textContent = label;
 
   const metric = document.createElement("strong");
   metric.className = "team-leader-value";
@@ -57,7 +57,7 @@ function makeLeaderCard(label, value, player) {
   name.className = "team-leader-name";
   name.textContent = `#${player.number ?? "—"} ${player.name}`;
 
-  caption.append(category, metric, name);
+  caption.append(categoryLabel, metric, name);
   card.append(image, caption);
   return card;
 }
@@ -202,10 +202,11 @@ async function loadTeamStats() {
     makeSummaryTile("Team save percentage", totalShots ? (totalSaves / totalShots).toFixed(3).replace(/^0/, "") : "—")
   );
 
-  leaderCategories.forEach(({ label, players, getValue, formatValue }) => {
+  leaderCategories.forEach(({ label, players, getValue, formatValue }, index) => {
     const leader = findLeader(players, getValue);
     if (leader) {
-      teamLeaderGrid.append(makeLeaderCard(label, formatValue(leader.value), leader.player));
+      const category = ["points", "goals", "assists", "savePercentage"][index];
+      teamLeaderGrid.append(makeLeaderCard(label, formatValue(leader.value), leader.player, category));
     }
   });
 

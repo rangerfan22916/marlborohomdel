@@ -30,6 +30,12 @@ jobs:
       - name: Import finalized game stats
         run: python scripts/update_stats.py
 
+      - name: Refresh team Instagram posts
+        run: python scripts/update_instagram.py
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        continue-on-error: true
+
       - name: Publish updated site data
         run: |
           if git diff --quiet; then
@@ -39,6 +45,6 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games.json players.json stats-meta.json schedule.html honors.html
-          git commit -m "Update hockey stats from NJ.com"
+          git add games.json players.json stats-meta.json schedule.html honors.html index.html
+          git commit -m "Update hockey stats and team Instagram posts"
           git push

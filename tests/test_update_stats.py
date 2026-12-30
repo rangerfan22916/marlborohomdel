@@ -1,6 +1,9 @@
+import io
 import unittest
 import re
+from contextlib import redirect_stderr
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts import update_stats
 
@@ -102,6 +105,19 @@ class UpdateStatsTests(unittest.TestCase):
             records["new-player"]["profile_url"],
             "https://njrecordbook.com/career/marlboro/new-player/",
         )
+
+    def test_career_record_fetch_failure_does_not_block_stats_import(self):
+        error_output = io.StringIO()
+        with patch.object(
+            update_stats,
+            "fetch_html",
+            side_effect=update_stats.UpdateError("HTTP Error 403: Forbidden"),
+        ), redirect_stderr(error_output):
+            records = update_stats.fetch_career_records({})
+
+        self.assertEqual(records, {})
+        self.assertIn("stats import will continue", error_output.getvalue())
+        self.assertEqual(error_output.getvalue().count("HTTP Error 403"), 2)
 
     def test_honors_add_new_milestone_card_once(self):
         source = (Path(update_stats.ROOT) / "honors.html").read_text(encoding="utf-8")

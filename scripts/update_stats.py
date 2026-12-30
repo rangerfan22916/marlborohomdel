@@ -421,6 +421,26 @@ def parse_career_records(source, stat_column, players_by_name):
     return records
 
 
+def fetch_career_records(players_by_name):
+    records = {}
+    for record_type, url, stat_column in (
+        ("points", CAREER_POINTS_URL, "POINTS"),
+        ("saves", CAREER_SAVES_URL, "SAVES"),
+    ):
+        try:
+            records[record_type] = parse_career_records(
+                fetch_html(url),
+                stat_column,
+                players_by_name,
+            )
+        except UpdateError as error:
+            print(
+                f"Could not refresh {record_type} career records; stats import will continue: {error}",
+                file=sys.stderr,
+            )
+    return records
+
+
 def find_total_row(tables, stat_fields):
     required = set(stat_fields)
     for table in tables:
@@ -734,10 +754,7 @@ def main():
         update_players(players_data["players"], season_stats)
         games_data["games"] = all_games
 
-    career_records = {
-        "points": parse_career_records(fetch_html(CAREER_POINTS_URL), "POINTS", players_by_name),
-        "saves": parse_career_records(fetch_html(CAREER_SAVES_URL), "SAVES", players_by_name),
-    }
+    career_records = fetch_career_records(players_by_name) if new_games else {}
     honors_source = honors_path.read_text(encoding="utf-8")
     honors_html = update_honors(
         honors_source,

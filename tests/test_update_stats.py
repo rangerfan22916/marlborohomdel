@@ -1,4 +1,5 @@
 import unittest
+import re
 from pathlib import Path
 
 from scripts import update_stats
@@ -207,8 +208,29 @@ class UpdateStatsTests(unittest.TestCase):
 
         updated = update_stats.update_honors(source, [game], roster)
 
-        self.assertIn("110 points · 52 G, 58 A", updated)
-        self.assertIn("1,214 career saves", updated)
+        sasha_match = re.search(
+            r'data-player-id="sasha-saks".*?<p class="honor-milestone-total">'
+            r'(\d+) points · (\d+) G, (\d+) A</p>',
+            source,
+            re.DOTALL,
+        )
+        nick_match = re.search(
+            r'data-player-id="nick-silacci".*?<p class="honor-milestone-total">'
+            r'([\d,]+) career saves</p>',
+            source,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(sasha_match)
+        self.assertIsNotNone(nick_match)
+        sasha_points = int(sasha_match.group(1)) + 1 + 3
+        sasha_goals = int(sasha_match.group(2)) + 1
+        sasha_assists = int(sasha_match.group(3)) + 3
+        nick_saves = int(nick_match.group(1).replace(",", "")) + 38
+        self.assertIn(
+            f"{sasha_points} points · {sasha_goals} G, {sasha_assists} A",
+            updated,
+        )
+        self.assertIn(f"{nick_saves:,} career saves", updated)
         self.assertIn("115 points · 38 G, 77 A", updated)
 
 

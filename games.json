@@ -30,12 +30,7 @@
       "periods": [["1st", 1, 0], ["2nd", 1, 1], ["3rd", 2, 2]],
       "teamShots": 27,
       "opponentShots": 33,
-      "scoring": [
-        ["Michael Berardino", 1, 2],
-        ["Chris Drew", 1, 0],
-        ["Philip Revzin", 2, 1],
-        ["Sasha Saks", 0, 3]
-      ],
+      "scoring": [["Michael Berardino", 1, 2], ["Chris Drew", 1, 0], ["Philip Revzin", 2, 1], ["Sasha Saks", 0, 3]],
       "goalies": [["Nick Silacci", 33, 30, 3, ".909"]]
     },
     {
@@ -92,12 +87,7 @@
       "periods": [["1st", 0, 1], ["2nd", 2, 0], ["3rd", 1, 0]],
       "teamShots": 56,
       "opponentShots": 33,
-      "scoring": [
-        ["Philip Revzin", 1, 1],
-        ["Tyler Scarpino", 1, 0],
-        ["Chris Drew", 1, 0],
-        ["Sasha Saks", 0, 2]
-      ],
+      "scoring": [["Philip Revzin", 1, 1], ["Tyler Scarpino", 1, 0], ["Chris Drew", 1, 0], ["Sasha Saks", 0, 2]],
       "goalies": [["Nick Silacci", 33, 32, 1, ".970"]]
     },
     {
@@ -155,11 +145,7 @@
       "periods": [["1st", 0, 0], ["2nd", 1, 1], ["3rd", 0, 0], ["OT", 1, 0]],
       "teamShots": 29,
       "opponentShots": 38,
-      "scoring": [
-        ["Sasha Saks", 1, 1],
-        ["Chris Drew", 1, 0],
-        ["Philip Revzin", 0, 2]
-      ],
+      "scoring": [["Sasha Saks", 1, 1], ["Chris Drew", 1, 0], ["Philip Revzin", 0, 2]],
       "goalies": [["Nick Silacci", 38, 37, 1, ".974"]]
     },
     {
@@ -204,10 +190,7 @@
         ["Tyler Scarpino", 0, 1],
         ["Spencer Steinlight", 0, 1]
       ],
-      "goalies": [
-        ["Nick Silacci", 6, 6, 0, "1.000"],
-        ["Adam Polakov", 30, 28, 2, ".933"]
-      ]
+      "goalies": [["Nick Silacci", 6, 6, 0, "1.000"], ["Adam Polakov", 30, 28, 2, ".933"]]
     },
     {
       "id": "1254581",
@@ -229,6 +212,26 @@
         ["Chris Drew", 0, 2]
       ],
       "goalies": [["Nick Silacci", 43, 38, 5, ".884"]]
+    },
+    {
+      "id": "1254757",
+      "date": "Tue, 12/29",
+      "opponent": "Freehold Boro/Raritan/Colts Neck",
+      "site": "vs",
+      "teamScore": 5,
+      "opponentScore": 1,
+      "periods": [["1st", 0, 0], ["2nd", 1, 0], ["3rd", 0, 5]],
+      "teamShots": 47,
+      "opponentShots": 39,
+      "scoring": [
+        ["Maks Revzin", 2, 0],
+        ["Sasha Saks", 2, 0],
+        ["Aiden Cash", 1, 2],
+        ["Philip Revzin", 0, 2],
+        ["Michael Berardino", 0, 2],
+        ["Tyler Scarpino", 0, 1]
+      ],
+      "goalies": [["Nick Silacci", 39, 38, 1, ".974"]]
     }
   ]
 }

@@ -2,7 +2,8 @@ import html
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -746,7 +747,7 @@ def main():
     )
     if new_games:
         stats_meta = load_json(stats_meta_path)
-        stats_meta["lastUpdated"] = datetime.now(timezone.utc).date().isoformat()
+        stats_meta["lastUpdated"] = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
         save_json(games_path, games_data)
         save_json(players_path, players_data)
         save_json(stats_meta_path, stats_meta)

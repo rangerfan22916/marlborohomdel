@@ -2084,6 +2084,21 @@ td a:hover,
   background: #f7f8fb;
 }
 
+.honor-item--with-photo {
+  display: grid;
+  grid-template-columns: minmax(100px, 34%) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+}
+
+.honor-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
 .honor-year {
   margin: 0 0 8px;
   color: #8a6800;
